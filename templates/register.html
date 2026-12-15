@@ -8,6 +8,7 @@
 
   <form method="POST" action="/register">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
     <div class="field">
       <label for="name">Full name</label>
       <input type="text" id="name" name="name" placeholder="Your full name" required>
@@ -31,7 +32,7 @@
           <option value="management">Management</option>
         </select>
       </div>
-      <div class="field">
+      <div class="field" id="semesterBox">
         <label for="semester">Semester</label>
         <select id="semester" name="semester" required>
           <option value="">Select semester</option>
@@ -41,6 +42,10 @@
           <option value="4">Semester 4</option>
           <option value="5">Semester 5</option>
           <option value="6">Semester 6</option>
+          <option value="7">Semester 7</option>
+          <option value="8">Semester 8</option>
+          <option value="9">Semester 9</option>
+          <option value="10">Semester 10</option>
         </select>
       </div>
     </div>
@@ -53,9 +58,35 @@
       </div>
     </fieldset>
 
+    <div class="field" id="teacherCodeBox" style="display:none">
+      <label for="teacher_code">Teacher access code</label>
+      <input type="text" id="teacher_code" name="teacher_code" placeholder="Given by your college">
+    </div>
+
     <button type="submit" class="btn full">Create account</button>
   </form>
 
   <p class="alt">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
 </main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  var codeBox = document.getElementById("teacherCodeBox");
+  var semBox = document.getElementById("semesterBox");
+  var semSelect = document.getElementById("semester");
+
+  function updateRole() {
+    var teacher = document.querySelector('input[name="role"]:checked').value === "teacher";
+    codeBox.style.display = teacher ? "flex" : "none";
+    semBox.style.display = teacher ? "none" : "flex";
+    semSelect.required = !teacher;
+    if (teacher) { semSelect.value = ""; }
+  }
+
+  document.querySelectorAll('input[name="role"]').forEach(function (r) {
+    r.addEventListener("change", updateRole);
+  });
+  updateRole();
+</script>
 {% endblock %}

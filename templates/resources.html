@@ -9,7 +9,6 @@
     <p>Notes, study material and previous question papers shared by students.</p>
   </div>
 
-  <!-- Search and filters -->
   <section class="panel">
     <div class="panel-head">
       <h2>Find resources</h2>
@@ -22,7 +21,6 @@
         <input type="text" id="search" placeholder="Search by title"
                onkeydown="if(event.key === 'Enter') filterResources()">
       </div>
-
       <div class="field">
         <label for="subject-filter">Subject</label>
         <select id="subject-filter">
@@ -34,7 +32,6 @@
           <option value="Java">Java</option>
         </select>
       </div>
-
       <div class="field">
         <label for="semester-filter">Semester</label>
         <select id="semester-filter">
@@ -51,7 +48,6 @@
           <option value="10">Semester 10</option>
         </select>
       </div>
-
       <div class="field">
         <label for="type-filter">Type</label>
         <select id="type-filter">
@@ -63,12 +59,10 @@
           <option value="E-Book">E-Book</option>
         </select>
       </div>
-
       <button type="button" class="btn" onclick="filterResources()">Search</button>
     </div>
   </section>
 
-  <!-- Notes and study material -->
   <section class="panel">
     <div class="panel-head">
       <h2>Notes and study material</h2>
@@ -99,15 +93,14 @@
     </div>
   </section>
 
-  <!-- Upload resource -->
   <section class="panel">
     <div class="panel-head">
       <h2>Upload a resource</h2>
-      <p>Share useful material with other students. PDF, DOC or DOCX, up to 10 MB.</p>
+      <p>PDF, Word, PowerPoint, Excel, text or image files, up to 10 MB.</p>
     </div>
 
     <form class="grid-form" method="POST" action="{{ url_for('upload_resource') }}" enctype="multipart/form-data" style="margin-bottom:0">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <div class="field">
         <label for="resource-title">Title</label>
         <input type="text" id="resource-title" name="title" placeholder="e.g. Unit 3 notes" required>
@@ -145,13 +138,13 @@
       </div>
       <div class="field full">
         <label for="resource-file">File</label>
-        <input type="file" id="resource-file" name="file" accept=".pdf,.doc,.docx" required>
+        <input type="file" id="resource-file" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.png,.jpg,.jpeg" required>
       </div>
+      <label class="rules-check full"><input type="checkbox" name="agree" value="1" required> I confirm I have the right to share this file and it contains nothing illegal, offensive or copyrighted.</label>
       <button type="submit" class="btn">Upload resource</button>
     </form>
   </section>
 
-  <!-- Question papers -->
   <section class="panel">
     <div class="panel-head">
       <h2>Previous question papers</h2>
@@ -160,7 +153,7 @@
 
     <h3 class="sub-h">Upload a paper</h3>
     <form class="grid-form" method="POST" action="{{ url_for('upload_question_paper') }}" enctype="multipart/form-data">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <div class="field">
         <label for="paper-title">Paper title</label>
         <input type="text" id="paper-title" name="title" placeholder="e.g. Data Structures" required>
@@ -203,8 +196,9 @@
       </div>
       <div class="field full">
         <label for="paper-file">Question paper file</label>
-        <input type="file" id="paper-file" name="file" accept=".pdf,.doc,.docx" required>
+        <input type="file" id="paper-file" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.png,.jpg,.jpeg" required>
       </div>
+      <label class="rules-check full"><input type="checkbox" name="agree" value="1" required> I confirm I have the right to share this file and it contains nothing illegal, offensive or copyrighted.</label>
       <button type="submit" class="btn">Upload question paper</button>
     </form>
 
@@ -352,9 +346,3 @@ function filterPapers() {
 }
 </script>
 {% endblock %}
-
-
-
-
-
-

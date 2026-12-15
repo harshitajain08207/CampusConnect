@@ -239,3 +239,71 @@ a.t-main:hover{border-color:var(--brass)}
 /* ---------- Claim form ---------- */
 .claim-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .claim-form input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:180px}
+/* ---------- SkillSwap declined ---------- */
+.pill.declined{background:#fde8e6;color:#a8322a}
+[data-theme="dark"] .pill.declined{background:#3a1f24;color:#ff9a93}
+/* ---------- SkillSwap sessions and feedback ---------- */
+.pill.completed{background:#e3e7ff;color:#2b3593}
+[data-theme="dark"] .pill.completed{background:#232a63;color:#aab2ff}
+.request-card.stack{flex-direction:column;align-items:stretch}
+.respond-form{display:grid;gap:12px}
+.respond-form .row,.respond-form .field{margin:0}
+.session-info{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.session-info a{color:var(--indigo);font-weight:700}
+[data-theme="dark"] .session-info a{color:#aab2ff}
+.rate-select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+/* ---------- Announcements ---------- */
+.an-list{display:grid;gap:16px}
+.an-card{position:relative;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--indigo);
+  border-radius:16px;padding:20px 22px;transition:transform .15s,box-shadow .15s}
+.an-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(21,26,61,.08)}
+.an-card.urgent{border-left-color:#c0392b;background:linear-gradient(90deg,rgba(192,57,43,.07),transparent 60%),var(--surface)}
+.an-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.an-card h3{font-size:19px}
+.an-body{color:var(--ink);white-space:pre-line;margin-bottom:14px}
+.an-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.an-author{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.an-avatar{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--indigo);color:#fff;font-size:12px;font-weight:700}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;
+  background:var(--brass-soft);color:#8a6410;border:1px solid transparent}
+[data-theme="dark"] .chip{color:var(--brass)}
+.chip.urgent{background:#c0392b;color:#fff}
+.chip.dept{background:var(--bg);color:var(--indigo);border-color:var(--line)}
+[data-theme="dark"] .chip.dept{color:#b9c0ff}
+.an-del{margin:0 0 0 auto}
+.an-del button{padding:6px 14px;font-size:13px}
+.an-empty{text-align:center;padding:38px 10px;color:var(--muted)}
+.an-empty b{display:block;font-family:"Sora",system-ui,sans-serif;font-size:18px;color:var(--ink);margin-bottom:4px}
+.an-count{font-size:13px;font-weight:600;color:var(--muted);margin-left:8px}
+.an-form textarea,.an-form input[type=text],.an-form select{width:100%}
+.an-check{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}
+/* ---------- Teacher Availability ---------- */
+.tc-filter{display:grid;grid-template-columns:2fr 1.4fr 1.2fr auto auto;gap:14px;align-items:end;margin-bottom:22px}
+.tc-filter .field{margin-bottom:0}
+.tc-filter .btn{height:44px}
+.tc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.tc-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;transition:transform .15s,box-shadow .15s}
+.tc-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(21,26,61,.08)}
+.tc-head{display:flex;align-items:center;gap:14px}
+.tc-avatar{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:var(--indigo);color:#fff;font:700 18px "Sora",system-ui,sans-serif}
+.tc-name{font-size:18px}
+.tc-sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip.live{background:var(--jade);color:#fff}
+.tc-mail{font-size:13px;color:var(--muted);text-decoration:none}
+.tc-mail:hover{color:var(--indigo);text-decoration:underline}
+.tc-slots{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.tc-slot{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:14px}
+.tc-slot.now{border-color:var(--jade);background:color-mix(in srgb,var(--jade) 12%,var(--bg))}
+.tc-day{font-weight:700;min-width:44px}
+.tc-time{color:var(--ink)}
+.tc-room{margin-left:auto;font-weight:600;color:var(--indigo);text-align:right}
+[data-theme="dark"] .tc-room{color:#b9c0ff}
+.tc-note{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.tc-slot form{margin:0}
+.tc-x{border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:8px}
+.tc-x:hover{background:var(--line);color:#c0392b}
+.tc-none{font-size:14px;color:var(--muted)}
+.tc-form{grid-template-columns:repeat(3,1fr);margin-bottom:0}
+.tc-form .full{grid-column:1/-1}
+@media (max-width:900px){.tc-filter{grid-template-columns:1fr 1fr}.tc-form{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.tc-filter,.tc-form{grid-template-columns:1fr}.tc-grid{grid-template-columns:1fr}}

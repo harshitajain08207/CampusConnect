@@ -35,12 +35,12 @@
       <span class="go">Open resources</span>
     </a>
 
-    <aside class="tile t-news" aria-label="Announcements">
+    <a class="tile t-news" href="{{ url_for('announcements') }}">
       <svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>
       <h2>Announcements</h2>
-      <div class="news-item"><strong>CampusConnect is live</strong><p>Your campus platform is open for students and teachers.</p></div>
-      <div class="news-item"><strong>Share your notes</strong><p>Upload notes and past papers to help your batch.</p></div>
-    </aside>
+      <p>Notices from teachers about your department, exams and events.</p>
+      <span class="go">Read announcements</span>
+    </a>
 
     <a class="tile t-skill" href="{{ url_for('skillswap') }}">
       <svg viewBox="0 0 24 24"><path d="M7 8h12l-3-3M17 16H5l3 3"/></svg>
@@ -49,7 +49,7 @@
       <span class="go">Open SkillSwap</span>
     </a>
 
-      <a class="tile t-lost" href="{{ url_for('lostandfound') }}">
+    <a class="tile t-lost" href="{{ url_for('lostandfound') }}">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg>
       <h2>Lost &amp; Found</h2>
       <p>Report lost items and get matched with what others find.</p>
@@ -59,7 +59,7 @@
     <div class="tile t-teach soon" aria-disabled="true">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
       <div><h2>Teacher Availability</h2><p>See when teachers are free and where to find them.</p></div>
-      <span class="badge">Coming soon</span>
+      <span class="badge">Planned</span>
     </div>
   </section>
 

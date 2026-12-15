@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Announcements | CampusConnect{% endblock %}
+
+{% block content %}
+<main class="page">
+
+  <div class="res-head">
+    <h1>Announcements</h1>
+    <p>Notices from teachers about your department, exams and events.</p>
+  </div>
+
+  {% if session.get('role') == 'teacher' %}
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Post an announcement</h2>
+      <p>Leave the department on "All departments" to send it to everyone.</p>
+    </div>
+    <form class="grid-form an-form" method="POST" action="{{ url_for('post_announcement') }}" style="margin-bottom:0">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field">
+        <label for="an-title">Title</label>
+        <input type="text" id="an-title" name="title" maxlength="200" placeholder="e.g. Mid-term exam schedule" required>
+      </div>
+      <div class="field">
+        <label for="an-dept">Department</label>
+        <select id="an-dept" name="department">
+          <option value="">All departments</option>
+          {% for key, label in departments.items() %}
+          <option value="{{ key }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="an-body">Message</label>
+        <textarea id="an-body" name="body" rows="4" placeholder="Write your notice here..." required></textarea>
+      </div>
+      <div class="field">
+        <label class="an-check"><input type="checkbox" name="urgent" value="1"> Mark as urgent</label>
+      </div>
+      <button type="submit" class="btn">Post announcement</button>
+    </form>
+  </section>
+  {% endif %}
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Latest notices{% if items %}<span class="an-count">{{ items|length }}</span>{% endif %}</h2>
+    </div>
+
+    {% if items %}
+    <div class="an-list">
+      {% for a in items %}
+      <article class="an-card {{ 'urgent' if a.urgent else '' }}">
+        <div class="an-top">
+          <h3>{{ a.title }}</h3>
+          <div>
+            {% if a.urgent %}<span class="chip urgent">Urgent</span>{% endif %}
+            <span class="chip dept">{{ departments.get(a.department, 'All departments') }}</span>
+          </div>
+        </div>
+        <p class="an-body">{{ a.body }}</p>
+        <div class="an-meta">
+          <span class="an-author"><span class="an-avatar">{{ (a.author or '?')[:1]|upper }}</span>{{ a.author }}</span>
+          <span>&middot; {{ a.created_at.strftime('%d %b %Y, %I:%M %p') }}</span>
+          {% if a.posted_by == session.get('user_id') %}
+          <form class="an-del" method="POST" action="{{ url_for('delete_announcement', announcement_id=a.announcement_id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn ghost" onclick="return confirm('Delete this announcement?')">Delete</button>
+          </form>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="an-empty"><b>No announcements yet</b>New notices from your teachers will appear here.</div>
+    {% endif %}
+  </section>
+
+</main>
+{% endblock %}
